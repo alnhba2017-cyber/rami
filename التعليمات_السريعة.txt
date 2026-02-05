@@ -1,0 +1,24 @@
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📋 تعليمات سريعة - Netlify CMS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+الخطوات:
+
+1️⃣ GitHub: إنشاء repository جديد (mushirfa-school)
+2️⃣ رفع هذه الملفات إلى GitHub
+3️⃣ Netlify: Sign up with GitHub
+4️⃣ Netlify: Import من GitHub
+5️⃣ تفعيل Identity + Git Gateway
+6️⃣ Invite users
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+الروابط المهمة:
+• https://github.com/new
+• https://netlify.com
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ مهم: تفعيل Git Gateway!
+
+📖 للتفاصيل: اقرأ README.md

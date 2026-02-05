@@ -1,0 +1,148 @@
+/* تنسيقات موقع مدرسة مشيرفة - الخيار الثاني (Netlify CMS) */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #667eea;
+    --secondary: #764ba2;
+    --accent: #ffeaa7;
+}
+
+body {
+    font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+    line-height: 1.6;
+    color: #333;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+.site-header {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    padding: 40px 0;
+    text-align: center;
+}
+
+.site-header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+/* Navigation */
+.main-nav {
+    background: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.main-nav .container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.main-nav a {
+    padding: 15px 25px;
+    text-decoration: none;
+    color: var(--primary);
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.main-nav a:hover {
+    background: var(--accent);
+}
+
+/* Main Content */
+.main-content {
+    padding: 40px 0;
+}
+
+.section {
+    margin: 40px 0;
+}
+
+.section h2 {
+    font-size: 2em;
+    color: var(--primary);
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* Welcome Box */
+.welcome-box {
+    background: linear-gradient(135deg, var(--accent) 0%, #fdcb6e 100%);
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+/* Cards Grid */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin: 30px 0;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card.yellow { background: linear-gradient(135deg, #ffeaa7, #fdcb6e); }
+.card.green { background: linear-gradient(135deg, #55efc4, #00b894); color: white; }
+.card.pink { background: linear-gradient(135deg, #fd79a8, #e84393); color: white; }
+
+/* Gallery Grid */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Footer */
+.site-footer {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    text-align: center;
+    padding: 30px 0;
+    margin-top: 60px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .site-header h1 {
+        font-size: 1.8em;
+    }
+    
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+}

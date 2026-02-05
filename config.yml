@@ -1,0 +1,171 @@
+backend:
+  name: git-gateway
+  branch: main
+
+# تفعيل تدفق العمل التحريري (مسودة -> مراجعة -> نشر)
+publish_mode: editorial_workflow
+
+# إعدادات الوسائط
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+# اللغة العربية
+locale: 'ar'
+
+# المجموعات (الأقسام)
+collections:
+  # إعدادات الموقع الأساسية
+  - name: "settings"
+    label: "⚙️ إعدادات الموقع"
+    files:
+      - file: "_data/site.yml"
+        label: "معلومات أساسية"
+        name: "site_info"
+        fields:
+          - {label: "اسم المدرسة", name: "school_name", widget: "string"}
+          - {label: "اسم الصف", name: "class_name", widget: "string"}
+          - {label: "اسم المعلمة", name: "teacher_name", widget: "string"}
+          - {label: "اسم المدير", name: "principal_name", widget: "string"}
+          - {label: "شعار المدرسة", name: "logo", widget: "image", required: false}
+          - label: "الألوان"
+            name: "colors"
+            widget: "object"
+            fields:
+              - {label: "اللون الأساسي", name: "primary", widget: "color"}
+              - {label: "اللون الثانوي", name: "secondary", widget: "color"}
+              - {label: "لون التمييز", name: "accent", widget: "color"}
+
+  # قسم الترحيب
+  - name: "welcome"
+    label: "👋 قسم الترحيب"
+    files:
+      - file: "_data/welcome.yml"
+        label: "محتوى الترحيب"
+        name: "welcome_content"
+        fields:
+          - {label: "إظهار القسم", name: "visible", widget: "boolean", default: true}
+          - {label: "العنوان", name: "title", widget: "string"}
+          - {label: "المحتوى", name: "content", widget: "markdown"}
+          - {label: "صورة الخلفية", name: "background_image", widget: "image", required: false}
+
+  # الإنجازات
+  - name: "achievements"
+    label: "🏆 الإنجازات"
+    folder: "_achievements"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - {label: "العنوان", name: "title", widget: "string"}
+      - {label: "الأيقونة", name: "icon", widget: "string", default: "🏆"}
+      - {label: "اللون", name: "color", widget: "select", options: ["yellow", "green", "pink", "purple", "blue", "teal"]}
+      - {label: "المحتوى", name: "body", widget: "markdown"}
+      - {label: "الصورة", name: "image", widget: "image", required: false}
+      - {label: "الترتيب", name: "order", widget: "number", default: 0}
+      - {label: "إظهار", name: "visible", widget: "boolean", default: true}
+      - {label: "التاريخ", name: "date", widget: "datetime"}
+
+  # الأنشطة
+  - name: "activities"
+    label: "🎨 الأنشطة"
+    folder: "_activities"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - {label: "العنوان", name: "title", widget: "string"}
+      - {label: "الأيقونة", name: "icon", widget: "string", default: "🎨"}
+      - {label: "الفئة", name: "category", widget: "select", options: ["احتفالات", "رحلات", "فعاليات بيئية", "أنشطة تعليمية", "أخرى"]}
+      - {label: "اللون", name: "color", widget: "select", options: ["purple", "teal", "green", "orange", "blue", "pink"]}
+      - {label: "الوصف", name: "body", widget: "markdown"}
+      - {label: "قائمة الأنشطة", name: "list", widget: "list", field: {label: "نشاط", name: "item", widget: "string"}}
+      - {label: "الصور", name: "images", widget: "list", field: {label: "صورة", name: "image", widget: "image"}, required: false}
+      - {label: "التاريخ", name: "date", widget: "datetime"}
+      - {label: "إظهار", name: "visible", widget: "boolean", default: true}
+
+  # الأماكن المفضلة
+  - name: "places"
+    label: "💝 الأماكن المفضلة"
+    folder: "_places"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "العنوان", name: "title", widget: "string"}
+      - {label: "الأيقونة", name: "icon", widget: "string", default: "💝"}
+      - {label: "الكاتب", name: "author", widget: "string"}
+      - {label: "المحتوى", name: "body", widget: "markdown"}
+      - {label: "الصورة", name: "image", widget: "image", required: false}
+      - {label: "التاريخ", name: "date", widget: "datetime"}
+
+  # نجوم الصف
+  - name: "stars"
+    label: "⭐ نجوم الصف"
+    folder: "_stars"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "اسم الطالب", name: "name", widget: "string"}
+      - {label: "اللقب/الإنجاز", name: "title", widget: "string"}
+      - {label: "الأيقونة", name: "icon", widget: "string", default: "⭐"}
+      - {label: "اللون", name: "color", widget: "select", options: ["yellow", "green", "pink", "purple", "blue"]}
+      - {label: "الإنجازات", name: "achievements", widget: "list", field: {label: "إنجاز", name: "achievement", widget: "string"}}
+      - {label: "اقتباس", name: "quote", widget: "text"}
+      - {label: "صورة الطالب", name: "image", widget: "image", required: false}
+      - {label: "التاريخ", name: "date", widget: "datetime"}
+      - {label: "إظهار", name: "visible", widget: "boolean", default: true}
+
+  # القيم
+  - name: "values"
+    label: "🌱 القيم"
+    folder: "_values"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "العنوان", name: "title", widget: "string"}
+      - {label: "الأيقونة", name: "icon", widget: "string", default: "🌱"}
+      - {label: "اقتباس", name: "quote", widget: "string"}
+      - {label: "المحتوى", name: "body", widget: "markdown"}
+      - {label: "الكاتب", name: "author", widget: "string", required: false}
+      - {label: "التاريخ", name: "date", widget: "datetime"}
+
+  # الكتابات
+  - name: "writings"
+    label: "✍️ كتابات الطلاب"
+    folder: "_writings"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - {label: "العنوان", name: "title", widget: "string"}
+      - {label: "الأيقونة", name: "icon", widget: "string", default: "✍️"}
+      - {label: "الكاتب", name: "author", widget: "string"}
+      - {label: "المحتوى", name: "body", widget: "markdown"}
+      - {label: "صورة", name: "image", widget: "image", required: false}
+      - {label: "التاريخ", name: "date", widget: "datetime"}
+      - {label: "إظهار", name: "visible", widget: "boolean", default: true}
+
+  # الهوايات
+  - name: "hobbies"
+    label: "🎯 الهوايات"
+    folder: "_hobbies"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "العنوان", name: "title", widget: "string"}
+      - {label: "الأيقونة", name: "icon", widget: "string", default: "🎯"}
+      - {label: "الطالب", name: "author", widget: "string"}
+      - {label: "الوصف", name: "body", widget: "markdown"}
+      - {label: "اللون", name: "color", widget: "select", options: ["purple", "pink", "blue", "green", "orange"]}
+      - {label: "الصورة", name: "image", widget: "image", required: false}
+      - {label: "التاريخ", name: "date", widget: "datetime"}
+      - {label: "إظهار", name: "visible", widget: "boolean", default: true}
+
+  # معرض الصور
+  - name: "gallery"
+    label: "📸 معرض الصور"
+    folder: "_gallery"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - {label: "العنوان", name: "title", widget: "string"}
+      - {label: "الوصف", name: "description", widget: "text", required: false}
+      - {label: "الصورة", name: "image", widget: "image"}
+      - {label: "الفئة", name: "category", widget: "select", options: ["طلاب", "فعاليات", "احتفالات", "رحلات", "أخرى"]}
+      - {label: "التاريخ", name: "date", widget: "datetime"}

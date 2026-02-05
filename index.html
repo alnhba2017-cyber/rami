@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدرسة مشيرفة الابتدائية</title>
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Netlify Identity Widget -->
+    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+</head>
+<body>
+    <!-- الهيدر -->
+    <header class="site-header">
+        <div class="container">
+            <h1>🏫 مدرسة مشيرفة الابتدائية</h1>
+            <p>صفنا الأول "إبداع"</p>
+        </div>
+    </header>
+    
+    <!-- الناف -->
+    <nav class="main-nav">
+        <div class="container">
+            <a href="#home">الرئيسية</a>
+            <a href="#achievements">إنجازاتنا</a>
+            <a href="#activities">أنشطتنا</a>
+            <a href="#stars">نجومنا</a>
+            <a href="#gallery">معرض الصور</a>
+        </div>
+    </nav>
+    
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+        <div class="container">
+            <!-- قسم الترحيب -->
+            <section id="welcome" class="section">
+                <h2>مرحباً بكم في موقعنا المميز!</h2>
+                <div id="welcomeContent" class="welcome-box">
+                    <!-- سيتم ملؤه من Netlify CMS -->
+                    <p>جاري التحميل...</p>
+                </div>
+            </section>
+            
+            <!-- قسم الإنجازات -->
+            <section id="achievements" class="section">
+                <h2>🏆 إنجازاتنا</h2>
+                <div id="achievementsList" class="cards-grid">
+                    <!-- سيتم ملؤه من Netlify CMS -->
+                </div>
+            </section>
+            
+            <!-- قسم الأنشطة -->
+            <section id="activities" class="section">
+                <h2>🎨 أنشطتنا</h2>
+                <div id="activitiesList" class="cards-grid">
+                    <!-- سيتم ملؤه من Netlify CMS -->
+                </div>
+            </section>
+            
+            <!-- قسم النجوم -->
+            <section id="stars" class="section">
+                <h2>⭐ نجوم الصف</h2>
+                <div id="starsList" class="cards-grid">
+                    <!-- سيتم ملؤه من Netlify CMS -->
+                </div>
+            </section>
+            
+            <!-- معرض الصور -->
+            <section id="gallery" class="section">
+                <h2>📸 معرض الصور</h2>
+                <div id="galleryGrid" class="gallery-grid">
+                    <!-- سيتم ملؤه من Netlify CMS -->
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <!-- الفوتر -->
+    <footer class="site-footer">
+        <div class="container">
+            <p>© 2025 مدرسة مشيرفة الابتدائية - صفنا الأول "إبداع"</p>
+            <p>المعلمة: سهير إغبارية | المدير: رامي الرفاعية</p>
+        </div>
+    </footer>
+    
+    <!-- السكريبت لتحميل المحتوى من Netlify CMS -->
+    <script>
+        // التعامل مع Netlify Identity
+        if (window.netlifyIdentity) {
+            window.netlifyIdentity.on("init", user => {
+                if (!user) {
+                    window.netlifyIdentity.on("login", () => {
+                        document.location.href = "/admin/";
+                    });
+                }
+            });
+        }
+        
+        // تحميل المحتوى من ملفات YAML/Markdown
+        async function loadContent() {
+            try {
+                // هنا يمكن استخدام API أو تحميل الملفات مباشرة
+                // في التطبيق الحقيقي، ستستخدم Netlify API أو Jekyll/Hugo
+                
+                // مثال بسيط لتحميل البيانات
+                console.log('تحميل المحتوى من Netlify CMS...');
+                
+                // يمكن استبدال هذا بتحميل حقيقي من API
+                displayPlaceholderContent();
+            } catch (error) {
+                console.error('خطأ في تحميل المحتوى:', error);
+            }
+        }
+        
+        // عرض محتوى تجريبي
+        function displayPlaceholderContent() {
+            // قسم الترحيب
+            document.getElementById('welcomeContent').innerHTML = `
+                <p>أبنائي طلاب الصف الأول "إبداع" الأعزاء،</p>
+                <p>يسعدني أن أقدم بين أيديكم هذا العمل التعاوني، الذي يجمع ثمار إبداعاتكم.</p>
+                <p><em>معاً نتعلم ونلعب ونبدع ونحقق أحلامنا! 🚀</em></p>
+            `;
+            
+            // الإنجازات
+            document.getElementById('achievementsList').innerHTML = `
+                <div class="card yellow">
+                    <h3>🏆 جوائزنا المميزة</h3>
+                    <p>مدرستي فازت بجائزة التربية والتعليم</p>
+                </div>
+                <div class="card green">
+                    <h3>👨‍🏫 زياراتنا المهمة</h3>
+                    <p>زار صفنا ضيوف من جامعة بن جوريون</p>
+                </div>
+            `;
+            
+            // رسالة تنبيه
+            console.log('ملاحظة: هذا محتوى تجريبي. استخدم لوحة التحكم /admin لإضافة محتوى حقيقي.');
+        }
+        
+        // تحميل المحتوى عند جاهزية الصفحة
+        document.addEventListener('DOMContentLoaded', loadContent);
+    </script>
+</body>
+</html>
